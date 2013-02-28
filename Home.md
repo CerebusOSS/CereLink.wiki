@@ -10,7 +10,7 @@
 * We need Qt 4.6 and above because of QSharedMemory and QtConcurrentRun, older distros may not ship this version, (one may try some backport software channel, or just build newer libraries). If CCF capabilities are stripped we cna use Qt4.4 as well.
 * If you use prebuilt binaries built for specific version of a distro, or if required libraries are not in your ususal distro location you can use `export LD_LIBRARY_PATH=/path/to/.so/files/` before running the SDK. 
 
-To test this method do this: ‘LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /path/to/libcbsdk.so’ and it should show that Qt libraries are resolved with the path you mentioned instead of system path in /usr/lib.
+To test this method do this: `LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /path/to/libcbsdk.so` and it should show that Qt libraries are resolved with the path you mentioned instead of system path in /usr/lib.
 
 Remember that some applications such as MATLAB may change LD_LIBRARY_PATH, and also may be shipped with their own versions of Qt shared libraries, so you should check their version to see if that is right.
 
