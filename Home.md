@@ -99,7 +99,7 @@ Pleas go to the build folder and do this:
 
     cmake .
 
-It will shows which Python or MATLAB (if found) will be used to build cbpy and cbmex. You need to install the development sources of Python. MATLAB headers and libraries can be copied to Matlab placeholder directory too.
+It will shows which Python or MATLAB (if found) will be used to build cbpy and cbmex. You need to install the development sources of Python. MATLAB headers and libraries can be copied to Matlab placeholder directory too. If MATLAB is not found, try the placeholder approach (manually copy libmex, libmx, libmat, and all the headers).
 
 To make all targets:
 
@@ -110,3 +110,13 @@ And finally to install"
     make install
 
 The Python modules will be installed in site-packages directory, the cbsdk goes to the lib folder of install prefix, and cbmex will have a dedicated directory in the prefix.
+
+## Notes for Windows:
+You can install the cmake executable from [cmake binaries](http://www.cmake.org/cmake/resources/software.html). Open a Visual Studio command prompt, and perform the commands there. Qt needs to be installed, Python and MATLAB (libraries and headers only) are optional for cbmex and cbpy.
+I recommend to install Python in the default location so that it can be found easier, you should also install NumPy. 
+
+## Notes for OSX:
+I have tries the [Homebrew](http://mxcl.github.com/homebrew/)version of Python and Qt, and everything should work out of the box.
+
+## Notes for Linux:
+No special note, Linux is perfect for development. Just remember to install the development versions of Python and Qt if binaries and development are separated.
