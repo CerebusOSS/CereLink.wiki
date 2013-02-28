@@ -5,6 +5,14 @@ Notes for Linux users:
 To test this method do this: ‘LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /path/to/libcbsdkx64.so’ and it should show that those Qt libraries are resolved with the path you mentioned instead of system path in /usr/lib.
 Remember that some applications such as MATLAB may change that variable, and also may be shipped with their own version of Qt shared libraries, so you should check their version to see if that is right.
 3. Prior to 6.04 port numbers 1001 and 1002 are used, they may require root permission (since v6.04 they are changed to 51001 and 51002). Either run binaries as root, or`setcap 'cap_net_bind_service=+ep' /path/to/program` in which you should give the cap to MATLAB, or Python interpreter, or your application using the sdk (also not a good idea). You can also use iptables to route the ports.
+    To work around root problem in v6.03, make sure sdk uses 51001 and 51002 and route ports:
+     iptables -t nat -A PREROUTING -p udp --dport 51001 -j REDIRECT --to-port 1001
+     iptables -t nat -A PREROUTING -p udp --dport 51002 -j REDIRECT --to-port 1002
+    To delete above routing:
+     iptables -t nat --line-numbers -n -L
+     then
+     iptables -t nat -D PREROUTING $num
+
 4. The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, a MATLAB and a SDK based application. Each process may have up to 4 active connections as master by providing the instance number.
 5.  There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
 
