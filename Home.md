@@ -14,7 +14,13 @@ To test this method do this: ‘LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /p
 
 Remember that some applications such as MATLAB may change LD_LIBRARY_PATH, and also may be shipped with their own versions of Qt shared libraries, so you should check their version to see if that is right.
 
-* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002). Either run the binaries as root, or do `setcap 'cap_net_bind_service=+ep' /path/to/program` in which you should give the capability to MATLAB, or Python interpreter, or your application using the sdk (neither root nor capability is not a good idea because of security reasons). 
+* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002). 
+
+Either run the binaries as root, or do 
+
+    setcap 'cap_net_bind_service=+ep' /path/to/program 
+
+In which you should give the capability to MATLAB, or Python interpreter, or your application using the sdk (neither root nor capability is not a good idea because of security reasons). 
 
 You can also use iptables to route the ports.
 Make sure sdk uses 51001 and 51002 bys specifying inst-port and client-port and route ports:
@@ -29,9 +35,11 @@ Then
 
 * Use this to increase the socket buffer length
 
+The 8MB buffer is the recommended value
+
     sysctl -w net.core.rmem_max=8388608
 
-   You can alternatively specify the buffer length via 'receive-buffer-size' but the recommnded value is 8M
+You can alternatively specify the buffer length via 'receive-buffer-size' but it is not recommended.
 
 # Notes for OSX:
 Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and basically tell you what you are reading in this file.
