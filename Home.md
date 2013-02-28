@@ -41,7 +41,7 @@ The 8MB buffer is the recommended value
 
 You can alternatively specify the buffer length via 'receive-buffer-size' but it is not recommended.
 
-# Notes for OSX:
+# Notes for OSX users:
 Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and basically tell you what you are reading in this file.
 
 * If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
@@ -99,7 +99,7 @@ Pleas go to the build folder and do this:
 
     cmake .
 
-It will shows which Python or MATLAB (if found) will be used to build cbpy and cbmex. You need to install the development sources of Python. MATLAB headers and libraries can be copied to Matlab placeholder directory too. If MATLAB is not found, try the placeholder approach (manually copy libmex, libmx, libmat, and all the headers).
+It will shows which Python or MATLAB (if found) will be used to build cbpy and cbmex. You need to install the development sources of Python. MATLAB headers and libraries can be copied to Matlab placeholder directory too. If MATLAB is not found, try the placeholder approach (manually copy libmex, libmx, libmat, and all the headers). If Python and NumPy are found a target to build cbpy is added. If MATLAB headers and libraries are found a target for cbmex is added.
 
 To make all targets:
 
@@ -111,12 +111,12 @@ And finally to install
 
 The Python modules will be installed in site-packages directory, the cbsdk goes to the lib folder of install prefix, and cbmex will have a dedicated directory in the prefix.
 
-## Notes for Windows:
+## Windows build:
 You can install the cmake executable from [cmake binaries](http://www.cmake.org/cmake/resources/software.html). Open a Visual Studio command prompt, and perform the commands there. Qt needs to be installed, Python and MATLAB (libraries and headers only) are optional for cbmex and cbpy.
 I recommend to install Python in the default location so that it can be found easier, you should also install NumPy. 
 
-## Notes for OSX:
+## OSX build:
 I have tried the [Homebrew](http://mxcl.github.com/homebrew/) installation, and its Python and Qt, and everything should work out of the box. Remember that cbpy is an extension and needs shared library version of Python libraries to work. The officially installed Python may not be suitable.
 
-## Notes for Linux:
+## Linux build:
 No special note, Linux is perfect for development. Just remember to install the development versions of Python and Qt if binaries and development are separated.
