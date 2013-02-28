@@ -92,3 +92,21 @@ Something like this:
 
 * Since 6.03 uses low port numbers we have to run MATLAB as root, or allow low port numbers,
  sorry but this is fixed in 6.04 onwards.
+
+# Notes for building the libraries:
+
+Pleas go to the build folder and do this:
+
+    cmake .
+
+It will shows which Python or MATLAB (if found) will be used to build cbpy and cbmex. You need to install the development sources of Python. MATLAB headers and libraries can be copied to Matlab placeholder directory too.
+
+To make all targets:
+
+    make all
+
+And finally to install"
+
+    make install
+
+The Python modules will be installed in site-packages directory, the cbsdk goes to the lib folder of install prefix, and cbmex will have a dedicated directory in the prefix.
