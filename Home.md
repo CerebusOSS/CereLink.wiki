@@ -93,7 +93,7 @@ Something like this:
 * Since 6.03 uses low port numbers we have to run MATLAB as root, or allow low port numbers,
  sorry but this is fixed in 6.04 onwards.
 
-# Notes for building the libraries:
+# Building procedure:
 
 Pleas go to the build folder and do this:
 
