@@ -105,7 +105,7 @@ To make all targets:
 
     make all
 
-And finally to install"
+And finally to install
 
     make install
 
@@ -116,7 +116,7 @@ You can install the cmake executable from [cmake binaries](http://www.cmake.org/
 I recommend to install Python in the default location so that it can be found easier, you should also install NumPy. 
 
 ## Notes for OSX:
-I have tries the [Homebrew](http://mxcl.github.com/homebrew/)version of Python and Qt, and everything should work out of the box.
+I have tried the [Homebrew](http://mxcl.github.com/homebrew/) installation, and its Python and Qt, and everything should work out of the box. Remember that cbpy is an extension and needs shared library version of Python libraries to work. The officially installed Python may not be suitable.
 
 ## Notes for Linux:
 No special note, Linux is perfect for development. Just remember to install the development versions of Python and Qt if binaries and development are separated.
