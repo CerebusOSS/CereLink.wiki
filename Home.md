@@ -55,12 +55,19 @@ These commands increase the sys-v shared memory (I may fix this requirement in t
 
 * To increase UDP memory buffer (default value on OSX is much lower than other OSes)
 
-The first command here requires reboot and changes the boot parameter, first avoid it and see if you can set maxsockbuf without it.
+First try our luck and see if you can set maxsockbuf without changing boot parameter.
 
-    nvram boot-args=\"ncl=65536
     sysctl -w kern.ipc.maxsockbuf=8388608
 
 If the above complains, your RAM is low try the following:
+First see what the current value is:
+The first command here requires reboot and changes the boot parameter
+
+    nvram boot-args="ncl=65536"
+    shutdown -r now
+    sysctl -w kern.ipc.maxsockbuf=8388608
+
+If the above complains (your RAM is low) or if you do not want to change boot parameters, try the following.
 First see what the current value is:
 
     sysctl kern.ipc.maxsockbuf
