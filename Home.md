@@ -38,9 +38,10 @@ Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and
 
 You probably need to use 'sudo' for these commands
 
-* To increase the shared memory buffer (I may fix this requirement in the future)
+* To increase the shared memory buffer 
 
-These commands increase the socket buffer to 8MB    
+These commands increase the sys-v shared memory (I may fix this requirement in the future by avoiding QSharedMemory that uses sys-v)
+
     sysctl -w kern.sysv.shmmax=16777216
     sysctl -w kern.sysv.shmall=4194304
 
