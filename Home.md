@@ -44,6 +44,9 @@ You can alternatively specify the buffer length via 'receive-buffer-size' but it
 # Notes for OSX:
 Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and basically tell you what you are reading in this file.
 
+* If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
+
+Open a terminal to issue some command.
 You probably need to use 'sudo' for these commands
 
 * To increase the shared memory buffer 
@@ -80,7 +83,7 @@ If the above complains, your RAM is low try lower values (but it is not recommen
 
     cbmex('open', 'receive-buffer-size', value_above)
 
-These sysctl commands can be put in /etc/sysctl.conf (create one if it does not exist)
+These sysctl values that you found can be put in /etc/sysctl.conf (create one if it does not exist), next time OSX boots it will read the values from there and you won't need to set them again.
 Something like this:
 
     kern.sysv.shmmax=16777216
