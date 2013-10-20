@@ -139,7 +139,7 @@ To make sure inter-dependencies are also relative, first copy QtCore and QtXml t
     otool -L /usr/local/CereLink/Qt*
     install_name_tool -change /usr/local/Cellar/qt/4.8.4/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/QtXml
 
-Now you can copy the files in /usr/local/CereLink
+Now you can copy the files in `/usr/local/CereLink' as a bundle.
 
 ## Linux build:
 No special note, Linux is perfect for development. Just remember to install the development versions of Python and Qt if binaries and development are separated.
