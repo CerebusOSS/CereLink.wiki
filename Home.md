@@ -118,5 +118,20 @@ I recommend to install Python in the default location so that it can be found ea
 ## OSX build:
 I have tried the [Homebrew](http://mxcl.github.com/homebrew/) installation, and its Python and Qt, and everything should work out of the box. Remember that cbpy is an extension and needs shared library version of Python libraries to work. The officially installed Python may not be suitable.
 
+# OSX distribution
+If the target system does not have HmomeBrew installation you should make the binaries as a bundle. 
+Effectively you remove the hard-linked paths to relative paths.
+First check current dependencies:
+    otool -L /usr/local/CereLink/cbmex.mexmaci64
+And if QtCore and QtXML are not relative perfom this:
+    install_name_tool -change /usr/local/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/cbmex.mexmaci64
+    install_name_tool -change /usr/local/lib/QtXml.framework/Versions/4/QtXml @rpath/QtXml /usr/local/CereLink/cbmex.mexmaci64 
+then verify again: 
+    otool -L /usr/local/CereLink/cbmex.mexmaci64
+To make sure inter-dependencies are also relative, first copy QtCore and QtXml to '/usr/local/CereLink' then:
+    otool -L /usr/local/CereLink/Qt*
+    install_name_tool -change /usr/local/Cellar/qt/4.8.4/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/QtXml
+Now you can copy the files in /usr/local/CereLink
+
 ## Linux build:
 No special note, Linux is perfect for development. Just remember to install the development versions of Python and Qt if binaries and development are separated.
