@@ -1,7 +1,5 @@
 # Welcome to the CereLink wiki!
 
-## cbmex MATLAB libraries:
-If you do not have MATLAB installed but want to build the mex they might be found in MCR [here](http://www.mathworks.com/products/compiler/mcr/) and placed in the placeholder directories. The license is not compatible for distribution.
 
 ## General notes:
 *  The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, a MATLAB and a SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
