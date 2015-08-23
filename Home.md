@@ -2,12 +2,14 @@
 
 
 ## General notes:
-*  The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, a MATLAB and a SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
+*  The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
 
 *  There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
 
 ## Note about cbpy
-*  I started cbpy with a CPython implementation; at the time I had only seen the poor (and ugly) way MATLAB extensions are written as mex. The CPython implementation [here](https://github.com/dashesy/CereLink/blob/master/cbmex/cbpy.cpp) is NOT recommended for use, it is too convoluted. I have kept it just to have a frame of reference to copy docstrings from. Instead the Cython implementation [here](https://github.com/dashesy/CereLink/tree/master/cerebus) should be used, it is working and has a familiar `setup.py`.
+*  I started cbpy with a CPython implementation; at the time I had only seen the poor (and ugly) way MATLAB extensions are written as mex. The CPython implementation [here](https://github.com/dashesy/CereLink/blob/master/cbmex/cbpy.cpp) is NOT recommended for use, it is too convoluted. I have kept it just to have a frame of reference to copy docstrings from. 
+
+Instead the Cython implementation [here](https://github.com/dashesy/CereLink/tree/master/cerebus) should be used, it is working and has a familiar `setup.py install`.
 
 ## Notes for Linux users (for cbmex or cbsdk or cbmex):
 * Use this to increase the socket buffer length
