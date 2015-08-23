@@ -9,40 +9,14 @@
 ## Note about cbpy
 *  I started cbpy with a CPython implementation; at the time I had only seen the poor (and ugly) way MATLAB extensions are written as mex. The CPython implementation [here](https://github.com/dashesy/CereLink/blob/master/cbmex/cbpy.cpp) is NOT recommended for use, it is too convoluted. I have kept it just to have a frame of reference to copy docstrings from. Instead the Cython implementation [here](https://github.com/dashesy/CereLink/tree/master/cerebus) should be used, it is working and has a familiar `setup.py`.
 
-## Notes for Linux users:
-* We need Qt 4.6 and above because of QSharedMemory and QtConcurrentRun, older distros may not ship this version, (one may try some backport software channel, or just build newer libraries). If CCF capabilities are stripped we cna use Qt4.4 as well.
-* If you use prebuilt binaries built for specific version of a distro, or if required libraries are not in your ususal distro location you can use `export LD_LIBRARY_PATH=/path/to/.so/files/` before running the SDK. 
-
-To test this method do this: `LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /path/to/libcbsdk.so` and it should show that Qt libraries are resolved with the path you mentioned instead of system path in /usr/lib.
-
-Remember that some applications such as MATLAB may change LD_LIBRARY_PATH, and also may be shipped with their own versions of Qt shared libraries, so you should check their version to see if that is right.
-
-* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002). 
-
-Either run the binaries as root, or do 
-
-    setcap 'cap_net_bind_service=+ep' /path/to/program 
-
-In which you should give the capability to MATLAB, or Python interpreter, or your application using the sdk (neither root nor capability is not a good idea because of security reasons). 
-
-You can also use iptables to route the ports.
-Make sure sdk uses 51001 and 51002 bys specifying inst-port and client-port and route ports:
-
-     iptables -t nat -A PREROUTING -p udp --dport 51001 -j REDIRECT --to-port 1001
-     iptables -t nat -A PREROUTING -p udp --dport 51002 -j REDIRECT --to-port 1002
-
-To delete above routing:
-     iptables -t nat --line-numbers -n -L
-Then
-     iptables -t nat -D PREROUTING $num
-
+## Notes for Linux users (for cbmex or cbsdk or cbmex):
 * Use this to increase the socket buffer length
 
 The 8MB buffer is the recommended value
 
     sysctl -w net.core.rmem_max=8388608
 
-You can alternatively specify the buffer length via 'receive-buffer-size' but it is not recommended.
+You can alternatively try to specify the buffer length via 'receive-buffer-size' but it is not recommended, and may not work or may time out.
 
 # Notes for OSX users:
 Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and basically tell you what you are reading in this file.
@@ -146,3 +120,33 @@ Now you can copy the files in “/usr/local/CereLink” as a bundle.
 
 ## Linux build:
 No special note, Linux is perfect for development. Just remember to install the development versions of Python and Qt if binaries and development are separated.
+
+
+## Older version on Linux
+
+* We need Qt 4.6 and above because of QSharedMemory and QtConcurrentRun, older distros may not ship this version, (one may try some backport software channel, or just build newer libraries). If CCF capabilities are stripped we cna use Qt4.4 as well.
+* If you use prebuilt binaries built for specific version of a distro, or if required libraries are not in your ususal distro location you can use `export LD_LIBRARY_PATH=/path/to/.so/files/` before running the SDK. 
+
+To test this method do this: `LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /path/to/libcbsdk.so` and it should show that Qt libraries are resolved with the path you mentioned instead of system path in /usr/lib.
+
+Remember that some applications such as MATLAB may change LD_LIBRARY_PATH, and also may be shipped with their own versions of Qt shared libraries, so you should check their version to see if that is right.
+
+* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002). 
+
+Either run the binaries as root, or do 
+
+    setcap 'cap_net_bind_service=+ep' /path/to/program 
+
+In which you should give the capability to MATLAB, or Python interpreter, or your application using the sdk (neither root nor capability is not a good idea because of security reasons). 
+
+You can also use iptables to route the ports.
+Make sure sdk uses 51001 and 51002 bys specifying inst-port and client-port and route ports:
+
+     iptables -t nat -A PREROUTING -p udp --dport 51001 -j REDIRECT --to-port 1001
+     iptables -t nat -A PREROUTING -p udp --dport 51002 -j REDIRECT --to-port 1002
+
+To delete above routing:
+     iptables -t nat --line-numbers -n -L
+Then
+     iptables -t nat -D PREROUTING $num
+
