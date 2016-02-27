@@ -14,9 +14,10 @@ Instead the Cython implementation [here](https://github.com/dashesy/CereLink/tre
 ## Notes for Linux users (for cbmex or cbsdk or cbmex):
 * Use this to increase the socket buffer length
 
-The 8MB buffer is the recommended value
+The 16MB buffer is the recommended value
 
-    sysctl -w net.core.rmem_max=8388608
+    sysctl -w net.core.rmem_max = 16777216
+    sysctl -w net.core.rmem_default = 8388608
 
 You can alternatively try to specify the buffer length via 'receive-buffer-size' but it is not recommended, and may not work or may time out.
 
@@ -151,4 +152,3 @@ To delete above routing:
      iptables -t nat --line-numbers -n -L
 Then
      iptables -t nat -D PREROUTING $num
-
