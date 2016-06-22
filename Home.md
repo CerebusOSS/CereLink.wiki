@@ -33,14 +33,14 @@ You probably need to use 'sudo' for these commands.
 
 These commands increase the sys-v shared memory (I may fix this requirement in the future by avoiding QSharedMemory that uses sys-v)
 
-    sysctl -w kern.sysv.shmmax=16777216
-    sysctl -w kern.sysv.shmall=4194304
+    sudo sysctl -w kern.sysv.shmmax=33554432
+    sudo sysctl -w kern.sysv.shmall=4194304 
 
 * To increase UDP memory buffer (default value on OSX is much lower than other OSes)
 
 First try our luck and see if you can set maxsockbuf without changing boot parameter.
 
-    sysctl -w kern.ipc.maxsockbuf=8388608
+    sudo sysctl -w kern.ipc.maxsockbuf=8388608
 
 If the above complains, your RAM is low try the following:
 First see what the current value is:
@@ -66,9 +66,9 @@ If the above complains, your RAM is low try lower values (but it is not recommen
 These sysctl values that you found can be put in /etc/sysctl.conf (create one if it does not exist), next time OSX boots it will read the values from there and you won't need to set them again.
 Something like this:
 
-    kern.sysv.shmmax=16777216
+    kern.sysv.shmmax=33554432
     kern.sysv.shmall=4194304
-    kern.ipc.maxsockbuf=6291456
+    kern.ipc.maxsockbuf=8388608
 
 * Since 6.03 uses low port numbers we have to run MATLAB as root, or allow low port numbers,
  sorry but this is fixed in 6.04 onwards.
