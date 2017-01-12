@@ -27,7 +27,7 @@ Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and
 * If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
 
 Open a terminal to issue some commands required for performance tuning, remember the data rate is potentially high.
-You probably need to use 'sudo' for these commands.
+You probably need to use 'sudo' for these commands. (Alternatively, see the Blackrock [KB article](http://support.blackrockmicro.com/KB/View/168747-using-cbmex-on-osx) on this topic)
 
 * To increase the shared memory buffer 
 
