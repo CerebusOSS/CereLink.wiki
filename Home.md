@@ -96,7 +96,9 @@ You can install the cmake executable from [cmake binaries](http://www.cmake.org/
 I recommend to install Python in the default location so that it can be found easier, you should also install NumPy. 
 
 ## OSX build:
-I have tried the [Homebrew](http://mxcl.github.com/homebrew/) installation, and its Python and Qt, and everything should work out of the box. Remember that cbpy is an extension and needs shared library version of Python libraries to work. The officially installed Python may not be suitable.
+I have tried the [Homebrew](http://brew.sh/) installation, and its Python and Qt, and everything should work out of the box. Remember that cbpy is an extension and needs shared library version of Python libraries to work. The officially installed Python may not be suitable.
+
+If you are using Homebrew version of Qt5 then you may have to append the following to your cmake command: `-DCMAKE_PREFIX_PATH=$(brew --prefix qt5)`.
 
 ### OSX distribution
 If the target system does not have HomeBrew installation you should make the binaries as a bundle. 
