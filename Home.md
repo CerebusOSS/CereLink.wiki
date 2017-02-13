@@ -21,7 +21,7 @@ The 16MB buffer is the recommended value
 
 You can alternatively try to specify the buffer length via 'receive-buffer-size' but it is not recommended, and may not work or may time out.
 
-# Notes for OSX users:
+## Notes for OSX users:
 Please read this before using the SDK on OSX, otherwise cbmex/cbpy will warn and basically tell you what you are reading in this file.
 
 * If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
@@ -72,6 +72,10 @@ Something like this:
 
 * Since 6.03 uses low port numbers we have to run MATLAB as root, or allow low port numbers,
  sorry but this is fixed in 6.04 onwards.
+
+## Notes for Windows users:
+
+If you wish to write an application to link to cbsdk and you are using an Express or Community edition of MSVC then you must set compiler definition `NO_AFX`. For example, use [cmake target_compile_definitions](https://cmake.org/cmake/help/latest/command/target_compile_definitions.html): `target_compile_definitions(my_app PRIVATE NO_AFX)`.
 
 # Building procedure:
 
