@@ -158,3 +158,10 @@ To delete above routing:
      iptables -t nat --line-numbers -n -L
 Then
      iptables -t nat -D PREROUTING $num
+
+
+## Notes about Windows Examples
+
+The Multi-Byte Character Set (MBCS) version of MFC is marked as deprecated starting with VS 2013 and therefore no longer included. When trying to build the SDKSample against the now default Unicode version, there are a bunch of LPCTSTR related casting errors.
+
+Installing the MFC MBCS DLL Add-on and building against the MBSC version works fine, so this is probably a good workaround for now.
