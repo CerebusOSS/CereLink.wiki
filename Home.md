@@ -102,7 +102,7 @@ I recommend to install Python in the default location so that it can be found ea
 ## OSX build:
 I have tried the [Homebrew](http://brew.sh/) installation, and its Python and Qt, and everything should work out of the box. Remember that cbpy is an extension and needs shared library version of Python libraries to work. The officially installed Python may not be suitable.
 
-If you are using Homebrew version of Qt5 then you may have to append the following to your cmake command: `-DCMAKE_PREFIX_PATH=$(brew --prefix qt5)`.
+If you are using Homebrew version of Qt5 then you may have to append the following to your cmake command: `-DQt5_DIR=$(brew --prefix qt5)/lib/cmake/Qt5`.
 
 ### OSX distribution
 If the target system does not have HomeBrew installation you should make the binaries as a bundle. 
