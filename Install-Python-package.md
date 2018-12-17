@@ -18,3 +18,5 @@ Qt 5.11 x64 binaries for VS 2015 can be installed using the Qt installer in the 
 * `set QTDIR=C:\Qt\5.11.1\msvc2015_64`
 * Make sure Visual Studio is closed.
 * `pip install .`
+
+It is possible that pip will fail to copy the required Qt dlls during the install, and that your Qt dlls are not on the path. The easiest way to fix this is to copy manually the Qt dlls (Qt5Core.dll and Qt5Xml.dll) from CereLink/dist/bin to the cerebus folder in the site-packages directory (i.e., <path_to_python>/Lib/site-packages/cerebus).
