@@ -1,11 +1,11 @@
-#Welcome to the CereLink wiki!
+# Welcome to the CereLink wiki!
 
-##Socket Memory
+## Socket Memory
 
 Linux users, and some Mac users, must increase the amount of UDP socket memory available. The recommended values are 8MB default and 16 MB max.
 You can alternatively try to specify the buffer length via 'receive-buffer-size' but it is not recommended, and may not work or may time out.
 
-###Linux
+### Linux
 
 Adjust the values (until the next reboot) as follows:
 ```
@@ -19,7 +19,7 @@ echo "net.core.rmem_default = 8388608" | sudo tee -a /etc/sysctl.d/local.conf
 echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf
 ```
 
-###Mac
+### Mac
 
 * There use to be Blackrock KB article on this, [now on the way back machine](https://web.archive.org/web/20150315033437/http://support.blackrockmicro.com/KB/View/168747-using-cbmex-on-osx).
 
