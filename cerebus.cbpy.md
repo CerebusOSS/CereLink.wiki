@@ -4,6 +4,7 @@
 * Activate a Python environment with pip, Cython, and numpy
 * Install the wheel: `pip install path\to\filename.whl`
 * Test with `python -c "from cerebus import cbpy; cbpy.open(parameter=cbpy.defaultConParams())"`
+  * Make sure you are not in a folder with a subfolder named `cerebus` (i.e., the CereLink root) when you run this.
   * You might get `RuntimeError: -30, Instrument is offline.`. That's OK, depending on your device and network settings.
 
 ## Troubleshooting
