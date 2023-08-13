@@ -9,11 +9,6 @@
 
 * Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
 
-## Note about cbpy
-
-* `dashesy` started cbpy with a CPython implementation; at the time they had only seen the poor (and ugly) way MATLAB extensions are written as mex. The CPython implementation has been removed. 
-* Instead the Cython implementation [here](https://github.com/dashesy/CereLink/tree/master/cerebus) should be used, it is working and has a familiar `setup.py install`.
-
 ## Notes for Linux users (for cbmex or cbsdk or cbpy):
 
 * The default socket buffer length is inadequate for some of the burstier transmissions and needs to be increased. The recommended values are 8MB default and 16 MB max.
