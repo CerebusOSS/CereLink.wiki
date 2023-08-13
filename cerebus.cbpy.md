@@ -20,3 +20,7 @@ At runtime, the Qt libraries are also required. On Linux and Mac, it is usually 
 Get the location of your site packages folder: `python -c "import site; print(site.getsitepackages())"`
 
 Copy the Qt6Core.dll (and possibly Qt6Xml.dll) from (e.g.) `C:\Qt\6.5.2\msvc2019_64\bin` into `site-packages-folder-from-previous-command\cerebus`.
+
+## General Notes
+
+Depending on how far you go back and what folders you look in, you might find an early CPython extension implementation that tried to match the MATLAB extensions format. This was never great, and should not be used. The `cerebus` folder has the latest Python implementation with is a simple package using Cython.
