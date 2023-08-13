@@ -6,12 +6,14 @@ You can alternatively try to specify the buffer length via 'receive-buffer-size'
 ### Linux
 
 Adjust the values (until the next reboot) as follows:
+
 ```
 sysctl -w net.core.rmem_max = 16777216
 sysctl -w net.core.rmem_default = 8388608
 ```
 
 Adjust the values more permanently with:
+
 ```
 echo "net.core.rmem_default = 8388608" | sudo tee -a /etc/sysctl.d/local.conf
 echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf
@@ -19,10 +21,10 @@ echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf
 
 ### Mac
 
-* There use to be Blackrock KB article on this, [now on the way back machine](https://web.archive.org/web/20150315033437/http://support.blackrockmicro.com/KB/View/168747-using-cbmex-on-osx).
-* `kern.ipc.maxsockbuf` might still be the correct parameter to change, but we might be able to get away with `kern.inet.udp.recvspace`. This requires more investigation. We will continue with the "old" parameter.
-* First try our luck and see if you can set maxsockbuf without changing boot parameter.
-  * `sudo sysctl -w kern.ipc.maxsockbuf=8388608`
+- There use to be Blackrock KB article on this, [now on the way back machine](https://web.archive.org/web/20150315033437/http://support.blackrockmicro.com/KB/View/168747-using-cbmex-on-osx).
+- `kern.ipc.maxsockbuf` might still be the correct parameter to change, but we might be able to get away with `kern.inet.udp.recvspace`. This requires more investigation. We will continue with the "old" parameter.
+- First try our luck and see if you can set maxsockbuf without changing boot parameter.
+  - `sudo sysctl -w kern.ipc.maxsockbuf=8388608`
 
 If the above complains, your RAM is low try the following:
 
@@ -50,13 +52,13 @@ If the above complains, your RAM is low try lower values (but it is not recommen
 
 ## Shared Memory
 
-* CereLink makes heavy usage of shared memory so multiple applications running on the same computer can all access the data stream coming from the device(s). If the shared memory does not exist, the first instance of CereLink will create it, and all subsequent instances will be slaves to it.
-* The shared memory structure is identical to that used by Central, and in fact CereLink can run on the same computer as Central because of this.
+- CereLink makes heavy usage of shared memory so multiple applications running on the same computer can all access the data stream coming from the device(s). If the shared memory does not exist, the first instance of CereLink will create it, and all subsequent instances will be slaves to it.
+- The shared memory structure is identical to that used by Central, and in fact CereLink can run on the same computer as Central because of this.
   > Central must be started first. Unlike CereLink, Central will always try to connect directly to the device and cannot be a slave to the shared memory from another application.
-* The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
-* There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
+- The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
+- There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
 
-* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
+- Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
 
 ### Mac: Increase the shared memory buffer
 
@@ -79,7 +81,7 @@ kern.ipc.maxsockbuf=8388608
 
 ## OSX Mountain Lion and Gatekeeper
 
-* If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
+- If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
 
 ## Notes for Windows users:
 
@@ -115,8 +117,8 @@ Now you can copy the files in “/usr/local/CereLink” as a bundle.
 
 ## Older version of Linux
 
-* We need Qt 4.6 and above because of QtConcurrentRun, older distros may not ship this version, (one may try some backport software channel, or just build newer libraries). If CCF capabilities are stripped we can use Qt4.4 as well.
-* If you use prebuilt binaries built for specific version of a distro, or if required libraries are not in your ususal distro location you can use `export LD_LIBRARY_PATH=/path/to/.so/files/` before running the SDK. 
+- We need Qt 4.6 and above because of QtConcurrentRun, older distros may not ship this version, (one may try some backport software channel, or just build newer libraries). If CCF capabilities are stripped we can use Qt4.4 as well.
+- If you use prebuilt binaries built for specific version of a distro, or if required libraries are not in your ususal distro location you can use `export LD_LIBRARY_PATH=/path/to/.so/files/` before running the SDK. 
 
 To test this method do this: `LD_LIBRARY_PATH=/path/to/new/qt/so/files  ldd /path/to/libcbsdk.so` and it should show that Qt libraries are resolved with the path you mentioned instead of system path in /usr/lib.
 
