@@ -6,14 +6,12 @@ You can alternatively try to specify the buffer length via 'receive-buffer-size'
 ### Linux
 
 Adjust the values (until the next reboot) as follows:
-
 ```
 sysctl -w net.core.rmem_max = 16777216
 sysctl -w net.core.rmem_default = 8388608
 ```
 
 Adjust the values more permanently with:
-
 ```
 echo "net.core.rmem_default = 8388608" | sudo tee -a /etc/sysctl.d/local.conf
 echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf
@@ -23,42 +21,39 @@ echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf
 
 - There use to be Blackrock KB article on this, [now on the way back machine](https://web.archive.org/web/20150315033437/http://support.blackrockmicro.com/KB/View/168747-using-cbmex-on-osx).
 - `kern.ipc.maxsockbuf` might still be the correct parameter to change, but we might be able to get away with `kern.inet.udp.recvspace`. This requires more investigation. We will continue with the "old" parameter.
-- First try our luck and see if you can set maxsockbuf without changing boot parameter.
-  - `sudo sysctl -w kern.ipc.maxsockbuf=8388608`
 
-If the above complains, your RAM is low try the following:
+First try your luck and see if you can set maxsockbuf without changing boot parameter.
 
-First see what the current value is:
-The first command here requires reboot and changes the boot parameter
+`sudo sysctl -w kern.ipc.maxsockbuf=8388608`
 
+If the above complains that your RAM is low then try the following:
+(The first command here requires reboot and changes the boot parameter)
 ```
 nvram boot-args="ncl=65536"
 shutdown -r now
 sysctl -w kern.ipc.maxsockbuf=8388608
 ```
 
-If the above complains (your RAM is low) or if you do not want to change boot parameters, try the following.
-First see what the current value is:
-
-`sysctl kern.ipc.maxsockbuf`
-
-Mine is 6291456, but if yours is lower than 4194304 try this:
-
-`sysctl -w kern.ipc.maxsockbuf=4194304`
-
-If the above complains, your RAM is low try lower values (but it is not recommended), remember the value you set. If the value is anything but 8388608, when opening the library provide it like this:
-
-`cbmex('open', 'receive-buffer-size', value_above)`
+If it still complains, or if you do not want to change boot parameters, try the following.
+* First see what the current value is:
+  * `sysctl kern.ipc.maxsockbuf`
+* Mine is 6291456, but if yours is lower than 4194304 try this:
+  * `sysctl -w kern.ipc.maxsockbuf=4194304`
+* If you still get errors about low RAM, try lower values.
+  * If the final value is anything but 8388608, when opening the library provide it like this:
+  * `cbmex('open', 'receive-buffer-size', value_above)`
 
 ## Shared Memory
 
-- CereLink makes heavy usage of shared memory so multiple applications running on the same computer can all access the data stream coming from the device(s). If the shared memory does not exist, the first instance of CereLink will create it, and all subsequent instances will be slaves to it.
-- The shared memory structure is identical to that used by Central, and in fact CereLink can run on the same computer as Central because of this.
-  > Central must be started first. Unlike CereLink, Central will always try to connect directly to the device and cannot be a slave to the shared memory from another application.
-- The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
-- There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
+CereLink makes heavy usage of shared memory so multiple applications running on the same computer can all access the data stream coming from the device(s). If the shared memory does not exist, the first instance of CereLink will create it, and all subsequent instances will be slaves to it.
 
-- Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
+The shared memory structure is identical to that used by Central, and in fact CereLink can run on the same computer as Central because of this.
+
+> Central must be started first. Unlike CereLink, Central will always try to connect directly to the device and cannot be a slave to the shared memory from another application.
+
+The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
+
+There are 6 shared memory files. Use `ipcs -ma` to show memory segments, then one can use `ipcrm` to remove them.
 
 ### Mac: Increase the shared memory buffer
 
@@ -89,28 +84,26 @@ If you wish to write an application to link to cbsdk and you are using an Expres
 
 ## OSX distribution headaches
 
-If the target system does not have HomeBrew installation you should make the binaries as a bundle. 
-Effectively bundles substitute the hard-linked dependency paths to relative paths.
+If the target system does not have HomeBrew installation you should make the binaries as a bundle. Bundles substitute the hard-linked dependency paths to relative paths.
+
 First check current dependencies:
 
 `otool -L /usr/local/CereLink/cbmex.mexmaci64`
 
-And if QtCore and QtXML are not relative perfom this:
-
+And if QtCore and QtXML are not relative perfom this (Update paths to match your versions):
 ```
-    install_name_tool -change /usr/local/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/cbmex.mexmaci64
-    install_name_tool -change /usr/local/lib/QtXml.framework/Versions/4/QtXml @rpath/QtXml /usr/local/CereLink/cbmex.mexmaci64 
+install_name_tool -change /usr/local/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/cbmex.mexmaci64
+install_name_tool -change /usr/local/lib/QtXml.framework/Versions/4/QtXml @rpath/QtXml /usr/local/CereLink/cbmex.mexmaci64 
 ```
 
-then verify again: 
+Then verify again:
 
 `otool -L /usr/local/CereLink/cbmex.mexmaci64`
 
 To make sure inter-dependencies are also relative, first copy QtCore and QtXml to '/usr/local/CereLink' then:
-
 ```
-    otool -L /usr/local/CereLink/Qt*
-    install_name_tool -change /usr/local/Cellar/qt/4.8.4/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/QtXml
+otool -L /usr/local/CereLink/Qt*
+install_name_tool -change /usr/local/Cellar/qt/4.8.4/lib/QtCore.framework/Versions/4/QtCore @rpath/QtCore /usr/local/CereLink/QtXml
 ```
 
 Now you can copy the files in “/usr/local/CereLink” as a bundle.
@@ -134,8 +127,8 @@ You can also use iptables to route the ports.
 Make sure sdk uses 51001 and 51002 bys specifying inst-port and client-port and route ports:
 
 ```
-     iptables -t nat -A PREROUTING -p udp --dport 51001 -j REDIRECT --to-port 1001
-     iptables -t nat -A PREROUTING -p udp --dport 51002 -j REDIRECT --to-port 1002
+iptables -t nat -A PREROUTING -p udp --dport 51001 -j REDIRECT --to-port 1001
+iptables -t nat -A PREROUTING -p udp --dport 51002 -j REDIRECT --to-port 1002
 ```
 
 To delete above routing:
@@ -145,3 +138,7 @@ To delete above routing:
 Then
 
 `iptables -t nat -D PREROUTING $num`
+
+## General Notes / Trivia
+
+Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
