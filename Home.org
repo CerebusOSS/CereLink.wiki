@@ -1,33 +1,25 @@
-# Welcome to the CereLink wiki!
+#Welcome to the CereLink wiki!
 
+##Socket Memory
 
-## General notes:
-
-* The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
-
-* There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
-
-* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
-
-## Notes for Linux users (for cbmex or cbsdk or cbpy):
-
-* The default socket buffer length is inadequate for some of the burstier transmissions and needs to be increased. The recommended values are 8MB default and 16 MB max.
-  * Adjust the values (until the next reboot) as follows:
-    * `sysctl -w net.core.rmem_max = 16777216`
-    * `sysctl -w net.core.rmem_default = 8388608`
-  * Adjust the values more permanently with:
-    * `echo "net.core.rmem_default = 8388608" | sudo tee -a /etc/sysctl.d/local.conf`
-    * `echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf`
-
+Linux users, and some Mac users, must increase the amount of UDP socket memory available. The recommended values are 8MB default and 16 MB max.
 You can alternatively try to specify the buffer length via 'receive-buffer-size' but it is not recommended, and may not work or may time out.
 
-## Notes for MacOS / OSX users:
+###Linux
 
-### OSX Mountain Lion
+Adjust the values (until the next reboot) as follows:
+```
+sysctl -w net.core.rmem_max = 16777216
+sysctl -w net.core.rmem_default = 8388608
+```
 
-* If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
+Adjust the values more permanently with:
+```
+echo "net.core.rmem_default = 8388608" | sudo tee -a /etc/sysctl.d/local.conf
+echo "net.core.rmem_max = 16777216" | sudo tee -a /etc/sysctl.d/local.conf
+```
 
-### Increase UDP memory buffer
+###Mac
 
 * There use to be Blackrock KB article on this, [now on the way back machine](https://web.archive.org/web/20150315033437/http://support.blackrockmicro.com/KB/View/168747-using-cbmex-on-osx).
 
@@ -56,6 +48,30 @@ Mine is 6291456, but if yours is lower than 4194304 try this:
 If the above complains, your RAM is low try lower values (but it is not recommended), remember the value you set. If the value is anything but 8388608, when opening the library provide it like this:
 
     cbmex('open', 'receive-buffer-size', value_above)
+
+##Shared Memory
+
+* CereLink makes heavy usage of shared memory so multiple applications running on the same computer can all access the data stream coming from the device(s). If the shared memory does not exist, the first instance of CereLink will create it, and all subsequent instances will be slaves to it.
+* The shared memory structure is identical to that used by Central, and in fact CereLink can run on the same computer as Central because of this.
+  > Central must be started first. Unlike CereLink, Central will always try to connect directly to the device and cannot be a slave to the shared memory from another application.
+
+
+* The lock file for shared memory is cbSharedDataMutex.lock, that is how multiple processes may access the same data, the first access becomes master (with UDP connection), the rest become client. This is useful only if multiple processes want to connect to the same NSP, for example a Python, an Octave, a MATLAB and a C SDK based application. Each process may have up to 4 active connections as master by providing the instance number. Lock files are crated in $TMPDIR (/tmp if not specified) and library will not run if the locks are not accessible to the user.
+
+* There are 6 shared memory files use “ipcs -ma” shows memory segments, then one can use “ipcrm” to remove them. I am going to put specific names of those files here to explain in the wiki
+
+* Prior to 6.04 port numbers 1001 and 1002 are used. Accessing or binding to low port numbers requires root permission (since v6.04 they are changed to 51001 and 51002).
+
+
+## Notes for MacOS / OSX users:
+
+### OSX Mountain Lion
+
+* If you are running OS X Mountain Lion tell Gatekeeper that you own the device, and are not planning to use it like a big iPod. You’ll find Gatekeeper inside the Security and Privacy pane in System Preferences, select 'anywhere' there.
+
+### Increase UDP memory buffer
+
+
 
 ### Increase the shared memory buffer
 
