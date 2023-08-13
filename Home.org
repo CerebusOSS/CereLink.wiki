@@ -1,5 +1,3 @@
-# Welcome to the CereLink wiki!
-
 ## Socket Memory
 
 Linux users, and some Mac users, must increase the amount of UDP socket memory available. The recommended values are 8MB default and 16 MB max.
